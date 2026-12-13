@@ -1,0 +1,26 @@
+title: Learn with Ajinkya
+tagline: Learn. Build. Explore. Share.
+description: A personal learning journal about cybersecurity, system administration, and the systems in between.
+url: https://blog.learnwithajinkya.dev
+baseurl: ""
+lang: en
+timezone: Asia/Kolkata
+author: Ajinkya
+permalink: /articles/:title/
+markdown: kramdown
+highlighter: rouge
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

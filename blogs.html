@@ -1,0 +1,31 @@
+---
+layout: default
+title: All Blogs
+description: Search and browse articles about cybersecurity, system administration, networking, and technical labs.
+permalink: /blogs/
+---
+<section class="shell section" data-archive>
+  <header class="page-heading"><h1>All Blogs</h1><p>{{ page.description }}</p></header>
+  <form class="filters" role="search" data-filters hidden>
+    <label>Search articles<input type="search" name="q" placeholder="Search titles, topics, or article text"></label>
+    <label>Category<select name="category"><option value="">All categories</option>
+      {% for topic in site.data.topics %}<option>{{ topic.name | escape }}</option>{% endfor %}
+    </select></label>
+    <label>Tag<select name="tag"><option value="">All tags</option>
+      {% assign tags = site.tags | sort_natural %}
+      {% for tag in tags %}<option>{{ tag[0] | escape }}</option>{% endfor %}
+    </select></label>
+    <button type="reset" class="button secondary">Clear filters</button>
+  </form>
+  <p class="result-count" data-result-count role="status" hidden></p>
+  <div class="card-grid">
+    {% for post in site.posts %}
+    <div class="archive-item" data-entry data-category="{{ post.categories.first | escape }}" data-tags="{{ post.tags | jsonify | escape }}">
+      {% include article-card.html post=post heading="h2" %}
+      <template data-search-text>{{ post.content | strip_html | escape }}</template>
+    </div>
+    {% else %}
+    <p>No articles published yet.</p>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+layout: default
+---
+<article class="shell article-page">
+  <header class="article-header">
+    <div class="article-labels">
+      <a class="category-label" href="{{ '/blogs/' | relative_url }}?category={{ page.categories.first | url_encode }}">{{ page.categories.first | escape }}</a>
+      {% if page.sample %}<span class="sample-label">Sample article</span>{% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+    <div class="article-meta">
+      <span>By {{ page.author | default: site.author | escape }}</span>
+      <span>Published <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time></span>
+      {% if page.last_modified_at %}<span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%b %-d, %Y' }}</time></span>{% endif %}
+      <span>{% include reading-time.html post=page %}</span>
+    </div>
+  </header>
+  <div class="article-layout">
+    <nav class="toc" aria-labelledby="toc-title" data-toc hidden>
+      <h2 id="toc-title">On this page</h2>
+      <ul></ul>
+    </nav>
+    <div class="article-main">
+      {% if page.sample %}<p class="notice">This sample demonstrates the journal’s article format.</p>{% endif %}
+      <div class="prose" data-article-body>{{ content }}</div>
+      {% if page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Article tags">
+        {% for tag in page.tags %}<li><a href="{{ '/blogs/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% assign share_url = page.url | absolute_url %}
+      <section class="share" aria-labelledby="share-title">
+        <h2 id="share-title">Share this article</h2>
+        <div class="actions">
+          <button class="button secondary" type="button" data-copy-link="{{ share_url | escape }}" hidden>Copy link</button>
+          <a class="button secondary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}">LinkedIn</a>
+          <a class="button secondary" href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&amp;text={{ page.title | url_encode }}">X</a>
+        </div>
+        <p class="visually-hidden" data-copy-status role="status"></p>
+      </section>
+    </div>
+  </div>
+  {% assign related_count = 0 %}
+  {% capture related_cards %}
+    {% for candidate in site.posts %}
+      {% if candidate.url == page.url %}{% continue %}{% endif %}
+      {% assign related = false %}
+      {% if candidate.categories.first == page.categories.first %}{% assign related = true %}{% endif %}
+      {% for tag in page.tags %}
+        {% if candidate.tags contains tag %}{% assign related = true %}{% break %}{% endif %}
+      {% endfor %}
+      {% if related %}
+        {% include article-card.html post=candidate %}
+        {% assign related_count = related_count | plus: 1 %}
+        {% if related_count == 3 %}{% break %}{% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% if related_count > 0 %}
+  <section class="section related">
+    <div class="section-heading"><h2>Related articles</h2></div>
+    <div class="card-grid">{{ related_cards }}</div>
+  </section>
+  {% endif %}
+</article>

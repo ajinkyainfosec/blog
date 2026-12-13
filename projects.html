@@ -1,0 +1,12 @@
+---
+layout: default
+title: Projects
+description: Build notes and documentation for projects published in the journal.
+permalink: /projects/
+---
+<section class="shell section">
+  <header class="page-heading"><h1>Projects</h1><p>{{ page.description }}</p></header>
+  <div class="card-grid">
+    {% for post in site.categories.Projects %}{% include article-card.html post=post heading="h2" %}{% else %}<p>No project articles published yet.</p>{% endfor %}
+  </div>
+</section>

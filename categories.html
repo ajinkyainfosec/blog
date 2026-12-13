@@ -1,0 +1,20 @@
+---
+layout: default
+title: Categories
+description: Browse the journal by topic.
+permalink: /categories/
+---
+<section class="shell section">
+  <header class="page-heading"><h1>Categories</h1><p>{{ page.description }}</p></header>
+  <div class="card-grid">
+    {% for topic in site.data.topics %}
+    {% assign articles = site.categories[topic.name] %}
+    {% assign count = articles.size | default: 0 %}
+    <article class="article-card">
+      <h2><a href="{{ '/blogs/' | relative_url }}?category={{ topic.name | url_encode }}">{{ topic.name | escape }} <span aria-hidden="true">↗</span></a></h2>
+      <p>{{ topic.description | escape }}</p>
+      <div class="article-meta">{{ count }} {% if count == 1 %}article{% else %}articles{% endif %}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

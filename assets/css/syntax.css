@@ -1,0 +1,11 @@
+/* Rouge token colors on the article code background. */
+.highlight :is(.c, .c1, .cm, .cp, .cs) { color: #a8bdb0; font-style: italic; }
+.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt) { color: #b7d9ff; }
+.highlight :is(.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss) { color: #b6e2ab; }
+.highlight :is(.m, .mb, .mf, .mi, .mo, .mh, .il) { color: #ffd29b; }
+.highlight :is(.na, .nb, .nc, .nd, .nf, .nn, .nv, .no) { color: #f5cbff; }
+.highlight :is(.o, .ow, .p) { color: #d2e4dc; }
+.highlight :is(.err, .gd) { color: #ffbdba; }
+.highlight .gi { color: #b6e2ab; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: bold; }

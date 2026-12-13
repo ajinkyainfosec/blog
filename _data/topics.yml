@@ -1,0 +1,18 @@
+- name: Cybersecurity
+  description: Security fundamentals and defensive practices.
+- name: System Administration
+  description: Operating, maintaining, and troubleshooting systems.
+- name: Networking
+  description: Protocols, connectivity, and network diagnostics.
+- name: Linux
+  description: Command-line tools, permissions, and services.
+- name: Windows
+  description: Windows administration and configuration.
+- name: Security Research
+  description: Research methods, reading notes, and observations.
+- name: Practical Labs
+  description: Hands-on exercises and reproducible setups.
+- name: Projects
+  description: Build notes and lessons from practical projects.
+- name: Certification Notes
+  description: Study notes and concept reviews.

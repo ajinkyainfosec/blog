@@ -1,0 +1,14 @@
+{% assign article = include.post %}
+{% assign heading = include.heading | default: 'h3' %}
+<article class="article-card{% if include.featured %} featured-card{% endif %}">
+  <div class="article-labels">
+    <a class="category-label" href="{{ '/blogs/' | relative_url }}?category={{ article.categories.first | url_encode }}">{{ article.categories.first | escape }}</a>
+    {% if article.sample %}<span class="sample-label">Sample</span>{% endif %}
+  </div>
+  <{{ heading }}><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></{{ heading }}>
+  <p>{{ article.description | escape }}</p>
+  <div class="article-meta">
+    <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: '%b %-d, %Y' }}</time>
+    <span>{% include reading-time.html post=article %}</span>
+  </div>
+</article>
