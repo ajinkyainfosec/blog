@@ -8,3 +8,6 @@
   url: /projects/
 - title: About Me
   url: /about/
+- title: Portfolio
+  url: https://learnwithajinkya.dev/
+  external: true

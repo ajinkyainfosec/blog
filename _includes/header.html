@@ -3,7 +3,11 @@
     <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">&gt;_</span>{{ site.title }}</a>
     <nav aria-label="Main navigation">
       {% for item in site.data.navigation %}
+      {% if item.external %}
+      <a href="{{ item.url | escape }}">{{ item.title }} <span aria-hidden="true">↗</span></a>
+      {% else %}
       <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endif %}
       {% endfor %}
     </nav>
     <button class="theme-button" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
