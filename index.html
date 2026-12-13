@@ -5,9 +5,11 @@ layout: default
   <div>
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A personal technical journal</p>
     <h1>Learn. Build.<br><em>Explore. Share.</em></h1>
-    <p class="hero-description">I’m Ajinkya. This is where I document what I learn about cybersecurity, system administration, and the systems in between.</p>
+    <p class="hero-description">I’m Ajinkya. This is where I document what I learn about cybersecurity, computer
+      networking, System Administration, and the systems in between.</p>
     <div class="actions">
-      <a class="button primary" href="{{ '/blogs/' | relative_url }}">Explore the blog <span aria-hidden="true">→</span></a>
+      <a class="button primary" href="{{ '/blogs/' | relative_url }}">Explore the blog <span
+          aria-hidden="true">→</span></a>
       <a class="button secondary" href="{{ '/categories/' | relative_url }}">Browse categories</a>
     </div>
   </div>
@@ -15,10 +17,13 @@ layout: default
     <div class="panel-header"><span aria-hidden="true">● ● ●</span> journal</div>
     <div class="panel-content">
       <p><span aria-hidden="true">$</span> ls topics/</p>
-      <a href="{{ '/blogs/' | relative_url }}?category=Cybersecurity">cybersecurity<span aria-hidden="true">/ ↗</span></a>
-      <a href="{{ '/blogs/' | relative_url }}?category=System+Administration">system-administration<span aria-hidden="true">/ ↗</span></a>
+      <a href="{{ '/blogs/' | relative_url }}?category=Cybersecurity">cybersecurity<span aria-hidden="true">/
+          ↗</span></a>
+      <a href="{{ '/blogs/' | relative_url }}?category=System+Administration">system-administration<span
+          aria-hidden="true">/ ↗</span></a>
       <a href="{{ '/blogs/' | relative_url }}?category=Networking">networking<span aria-hidden="true">/ ↗</span></a>
-      <a href="{{ '/blogs/' | relative_url }}?category=Practical+Labs">practical-labs<span aria-hidden="true">/ ↗</span></a>
+      <a href="{{ '/blogs/' | relative_url }}?category=Practical+Labs">practical-labs<span aria-hidden="true">/
+          ↗</span></a>
     </div>
   </aside>
 </section>
@@ -26,7 +31,10 @@ layout: default
 {% if featured.size > 0 %}
 <section class="section-band">
   <div class="shell section">
-    <div class="section-heading"><h2>Featured articles</h2><a href="{{ '/blogs/' | relative_url }}">View all articles <span aria-hidden="true">→</span></a></div>
+    <div class="section-heading">
+      <h2>Featured articles</h2><a href="{{ '/blogs/' | relative_url }}">View all articles <span
+          aria-hidden="true">→</span></a>
+    </div>
     <div class="card-grid featured-grid">
       {% for post in featured limit: 2 %}{% include article-card.html post=post featured=true %}{% endfor %}
     </div>
@@ -34,8 +42,12 @@ layout: default
 </section>
 {% endif %}
 <section class="shell section">
-  <div class="section-heading"><h2>Latest articles</h2><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS <span aria-hidden="true">↗</span></a></div>
+  <div class="section-heading">
+    <h2>Latest articles</h2><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS <span
+        aria-hidden="true">↗</span></a>
+  </div>
   <div class="card-grid">
-    {% for post in site.posts limit: 6 %}{% include article-card.html post=post %}{% else %}<p>No articles published yet.</p>{% endfor %}
+    {% for post in site.posts limit: 6 %}{% include article-card.html post=post %}{% else %}<p>No articles published
+      yet.</p>{% endfor %}
   </div>
 </section>
